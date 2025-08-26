@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+     <title>Patient Registration Form</title>
+</head>
+<body>
+<div class="container mt-4">
+<h2>Patient Registration Form</h2>
+
+<form th:action="@{/patients/register}" th:object="${patient}" method="post" id="patientForm">
+
+     <label>Patient Name:</label>
+     <input type="text" th:field="*{name}" required/>
+     <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div><br/>
+
+     <label>Email:</label>
+     <input type="email" th:field="*{email}" required/>
+     <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div><br/>
+
+     <label>Age:</label>
+     <input type="number" th:field="*{age}" required/>
+     <div th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div><br/>
+
+     <label>Gender:</label>
+     <select th:field="*{gender}" required>
+     <option value="">--Select--</option>
+     <option value="Male">Male</option>
+     <option value="Female">Female</option>
+     <option value="Other">Other</option>
+     </select>
+     <div th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></div><br/>
+
+     <label>Date of Birth:</label>
+     <input type="date" th:field="*{dateOfBirth}" id="dob"  name="dob" required max="" />
+     <div th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></div><br/>
+
+     <label> Address:</label>
+     <input type="text" th:field="*{address}" required/>
+     <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div><br/>
+
+     <label>City:</label>
+     <input type="text" th:field="*{city}" />
+     <div th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></div><br/>
+
+     <label>State:</label>
+     <input type="text" th:field="*{state}" />
+     <div th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></div><br/>
+
+     <label>Pincode:</label>
+     <input type="text" th:field="*{zipCode}" pattern="\d{5,6}"  required />
+     <div th:if="${#fields.hasErrors('zipCode')}" th:errors="*{zipCode}"></div><br/>
+
+     <label>Blood Group:</label>
+     <input type="text" th:field="*{bloodGroup}" />
+     <div th:if="${#fields.hasErrors('bloodGroup')}" th:errors="*{bloodGroup}"></div><br/>
+
+     <label>Emergency Contact:</label>
+     <input type="tel" th:field="*{emergencyContact}" name="emergencyContact" pattern="\d{10}" required />
+     <div th:if="${#fields.hasErrors('emergencyContact')}" th:errors="*{emergencyContact}"></div><br/>
+
+     <label>Insurance Provider:</label>
+     <input type="text" th:field="*{insuranceProvider}" /><br/>
+
+     <label>Insurance Number:</label>
+     <input type="text" th:field="*{insuranceNumber}" /><br/>
+
+     <button type="submit" class="btn btn-primary mt-3">Register</button><br/>
+
+     <a href="/home" class="btn btn-primary mt-3">Back to Home</a><br><br>
+
+</form>
+</div>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- JavaScript for additional client-side validation -->
+
+<script>
+      window.addEventListener("DOMContentLoaded", function () {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("dob").setAttribute("max", today);
+      });
+</script>
+
+<script>
+      document.getElementById("patientForm").addEventListener("submit", function (event) {
+      const form = event.target;
+
+      const zip = form.querySelector("[name='zipCode']");
+      const contact = form.querySelector("[name='emergencyContact']");
+      const name = form.querySelector("[name='name']");
+      const age = form.querySelector("[name='age']");
+
+     const dob = form.querySelector("[name='dob']");
+     if (!dob.value || new Date(dob.value) >= new Date()) {
+     alert("Date of birth must be in the past.");
+     dob.focus();
+     event.preventDefault();
+}
+
+
+     const gender = document.querySelector("[name='gender']");
+      if (!gender.value) {
+      alert("Please select a gender.");
+      gender.focus();
+      event.preventDefault();
+      }
+
+
+
+
+
+      if (!/^\d{5,6}$/.test(zip.value)) {
+      alert("Zip code must be 5 or 6 digits.");
+      zip.focus();
+      event.preventDefault();
+      } else if (!/^\d{10}$/.test(contact.value)) {
+      alert("Emergency contact must be a 10-digit number.");
+     contact.focus();
+      event.preventDefault();
+     } else if (name.value.length < 2 || name.value.length > 100) {
+      alert("Name must be between 2 and 100 characters.");
+      name.focus();
+      event.preventDefault();
+      } else if (parseInt(age.value) < 0 || parseInt(age.value) > 150) {
+      alert("Age must be between 0 and 150.");
+      age.focus();
+      event.preventDefault();
+     }
+     });
+</script>
+
+</body>
+</html>
